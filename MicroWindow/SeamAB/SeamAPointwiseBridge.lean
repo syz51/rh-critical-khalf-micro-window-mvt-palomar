@@ -418,7 +418,7 @@ end
 /-! ## Concrete Non-Vacuity Witness -/
 
 /-- Non-vacuity witness: `seam_a_moment_prefactor_le` at `μ = 1, w₀ = 2, q = 1`. -/
-example : ((2 * (1 : ℝ)) / (Real.exp 1 * 1 * 2)) ^ (2 * 1) ≤ Real.exp (-1 * 2 + 2) :=
-  seam_a_moment_prefactor_le one_pos (by norm_num) (by norm_num)
+example : ((2 * (1 : ℝ)) / (Real.exp 1 * 1 * 2)) ^ (2 * 1) ≤ Real.exp (-1 * 2 + 2) := by
+  simpa using seam_a_moment_prefactor_le (μ := 1) (w₀ := 2) (q := 1) one_pos (by norm_num) (by norm_num)
 
 end MicroWindow.SeamAB

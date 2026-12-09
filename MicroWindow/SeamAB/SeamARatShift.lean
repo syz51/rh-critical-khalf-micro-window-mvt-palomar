@@ -296,7 +296,7 @@ end
 
 /-- Non-vacuity witness: `abs_pow_sub_pow_le` at `y = 2, h = 1, q = 1`. -/
 example : |((2 : ℝ) + 1) ^ (2 * 1) - ((2 : ℝ) - 1) ^ (2 * 1)| ≤
-    4 * (1 : ℝ) * |(1 : ℝ)| * (|(2 : ℝ)| + |(1 : ℝ)|) ^ (2 * 1 - 1) :=
-  abs_pow_sub_pow_le 2 1 le_rfl
+    4 * (1 : ℝ) * |(1 : ℝ)| * (|(2 : ℝ)| + |(1 : ℝ)|) ^ (2 * 1 - 1) := by
+  simpa using abs_pow_sub_pow_le (2 : ℝ) (1 : ℝ) (q := 1) le_rfl
 
 end MicroWindow.SeamAB
