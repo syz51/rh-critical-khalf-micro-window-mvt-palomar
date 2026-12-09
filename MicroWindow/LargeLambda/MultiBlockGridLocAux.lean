@@ -628,7 +628,10 @@ theorem sum_grid_prod_bound {ℓ M : ℕ} (hℓ : 1 ≤ ℓ)
         Real.exp (lam * steinhausPrimeBlockSum M (S i) (hSM i) (v i) (w i) ω) ∂(steinhausMeasure M)) =
       ∏ i : Fin ℓ, ∫ ω : SteinhausSpace M,
         Real.exp (lam * steinhausPrimeBlockSum M (S i) (hSM i) (v i) (w i) ω) ∂(steinhausMeasure M) :=
-      Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀)
+      Finset.mul_prod_erase Finset.univ
+        (fun i => ∫ ω : SteinhausSpace M,
+          Real.exp (lam * steinhausPrimeBlockSum M (S i) (hSM i) (v i) (w i) ω) ∂(steinhausMeasure M))
+        (Finset.mem_univ i₀)
     have hmul := mul_le_mul_of_nonneg_left hstep
       (show 0 ≤ c i₀ * Real.exp (2 * |lam|) * Real.exp (-lam * u₀) by
         have := hc i₀; positivity)

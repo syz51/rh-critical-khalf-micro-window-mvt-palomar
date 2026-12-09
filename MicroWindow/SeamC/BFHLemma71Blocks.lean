@@ -227,7 +227,9 @@ lemma bfh_lemma71_Qj_prob_le {T δ C_star C_M V X_max : ℝ} {J j : ℕ}
   set K_sig : ℝ := 225 * 3000 * (8 * C_star + 1)
   have hK_sig : 1 ≤ K_sig := by dsimp only [K_sig]; nlinarith
   set qj : ℕ := ⌊V / ((j + 1 : ℕ) : ℝ)⌋₊
-  have hqj_ge1 : 1 ≤ qj := Nat.le_floor ((one_le_div hj1_pos).mpr (by linarith [(div_le_iff₀ hV_pos).mp hJ_div_V_le]))
+  have hqj_ge1 : 1 ≤ qj := Nat.le_floor (by
+    rw [Nat.cast_one]
+    exact (one_le_div hj1_pos).mpr (by linarith [(div_le_iff₀ hV_pos).mp hJ_div_V_le]))
   have hm := markov_prime_block_le (T := T) (C_M := C_M) (lam := w / (8 * ((J - j : ℕ) : ℝ) ^ 2))
     (coeff := c_prime x δ) (X_max := X_max)
     hCM (by positivity) hqj_ge1 (primeIoc_prime (y j) (y (j + 1))) hP_mono hP_empty hMarkov hMomP
@@ -444,7 +446,9 @@ lemma bfh_lemma71_Qsq_prob_le {T δ C_M V X_max : ℝ} {J : ℕ}
   have hx_pos : 0 < x := Real.rpow_pos_of_pos hXmax_pos _
   have hw_pos : 0 < w := by dsimp only [w]; exact div_pos (mul_pos hV_pos (by linarith)) (by positivity)
   set qsq : ℕ := ⌊V / (J : ℝ)⌋₊
-  have hqsq_ge1 : 1 ≤ qsq := Nat.le_floor ((one_le_div hJ_pos).mpr (by linarith [(div_le_iff₀ hV_pos).mp hJ_div_V_le]))
+  have hqsq_ge1 : 1 ≤ qsq := Nat.le_floor (by
+    rw [Nat.cast_one]
+    exact (one_le_div hJ_pos).mpr (by linarith [(div_le_iff₀ hV_pos).mp hJ_div_V_le]))
   have hm := markov_primeSq_block_le (T := T) (C_M := C_M) (lam := w / 8) (coeff := c_primeSq x δ) (X_max := X_max)
     hCM (by positivity) hqsq_ge1 (primeIoc_prime (V ^ 2) (Real.sqrt x)) hP_mono hP_empty hMarkov hMomSq
     (fun {B} _ hB => by
