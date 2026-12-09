@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MicroWindow.Headline.thm_rational_mv_and_lg_mvt",
+    "MicroWindow.Headline.thm_rh_critical_khalf_micro_window",
+    "MicroWindow.Headline.thm_endpoint_kappa_half_large_deviations"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

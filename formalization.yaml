@@ -1,0 +1,382 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value Theorems for ζ(s) Under RH"
+  description: >-
+    End-to-end Lean 4 / Mathlib formalization of three flagship analytic number theory theorems
+    on rational Dirichlet polynomials and the Riemann zeta-function ζ(s) under the Riemann
+    Hypothesis (RH), stated directly in canonical Mathlib primitives with zero custom
+    definitions in Challenge.lean:
+    (1) Rational Montgomery–Vaughan and RH Rational Landau–Gonek mean value theorems (Paper
+    Theorem 1.1(1) & 1.1(3)): for any integers X₁, X₂ ≥ 1 and any reduced rational Dirichlet
+    polynomial H(t) = ∑ c_{m/n} (m/n)^{-it} supported on 1 ≤ m ≤ X₁, 1 ≤ n ≤ X₂, gcd(m, n) = 1
+    with diagonal energy C₂ = ∑ |c_{m/n}|², proves unconditionally for all T > 0 the explicit
+    mean value bound |(1/T) ∫_T^{2T} |H(t)|² dt − C₂| ≤ 26 (X₁ X₂ / T) C₂, and proves under RH
+    the existence of an absolute constant C > 0 such that for all X₁, X₂ ≥ 1 and T ≥ 10, the
+    multiplicity-weighted discrete zero sum ∑_{T < γ ≤ 2T} m(ρ) |H(γ)|² equals
+    N(T, 2T) C₂ − (T/π) Re(∑_{r₂ = q r₁} c_{r₁} conj(c_{r₂}) Λ(q) / √q) up to error at most
+    C X₁ X₂^{3/2} (log(2 X₁ X₂ T))^{5/2} C₂;
+    (2) RH-only critical k = 1/2 continuous and discrete horizontal negative moments across
+    the entire shift range c / log T ≤ δ ≤ 1/2 (Paper Theorem 1.2): for every fixed c > 0,
+    proves the existence of constants C₁ > 0 and T₁ ≥ 100 such that under RH alone (with no
+    simplicity or zero-spacing hypotheses), uniformly for all T ≥ T₁ and all c / log T ≤ δ ≤ 1/2,
+    the continuous negative moment satisfies (1/T) ∫_T^{2T} |ζ(1/2 + δ + it)|⁻¹ dt ≤ C₁ δ⁻¹/⁴
+    (matching the order of Gonek's 1989 RH lower bound), the multiplicity-weighted discrete
+    horizontal sum satisfies ∑_{T < γ ≤ 2T} m(ρ) |ζ(1/2 + δ + iγ)|⁻¹ ≤ C₁ T (log T) δ⁻¹/⁴,
+    and the weighted horizontal sum satisfies δ ∑_{T < γ ≤ 2T} m(ρ) |ζ(1/2 + δ + iγ)|⁻¹ ≤
+    C₁ T (log T) δ³/⁴ (horizontally shifted at 1/2 + δ + iγ, without implying a bound on
+    Gonek's derivative moment ∑ |ζ'(ρ)|⁻¹); and
+    (3) Closed endpoint κ = 1/2 Gaussian large deviations (Paper Corollary 1.3): for every
+    fixed c > 0, proves the existence of a finite threshold T₂ ≥ 100 (strictly independent of
+    κ₀) such that for every κ₀ ∈ (0, 1/2) there exists C₂ > 0 such that under RH, uniformly for
+    all T ≥ T₂, all c / log T ≤ δ ≤ 1/2, and all κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ), both the
+    continuous Lebesgue frequency on [T, 2T] and the multiplicity-weighted discrete zero
+    frequency on (T, 2T] of {−log|ζ(1/2 + δ + it)| > V} are bounded by
+    C₂ (log(1/δ))⁻¹/² exp(−V² / log(1/δ)), closing the open critical endpoint κ = 1/2 of
+    Bui–Florea–Heycock (2026, Theorem 1.7) across the full shift window down to δ ≥ c / log T.
+    This repository packages the Lean v4.36.0 module-system formalization of these three
+    pure-Mathlib flagship theorems from the companion Zenodo preprint
+    (Concept DOI: doi:10.5281/zenodo.24990953, Version DOI: doi:10.5281/zenodo.24990954;
+    full 25-theorem v1.0.0 repository linked in related_formalizations).
+  authors:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M06", "11M26", "11N37"]
+
+sources:
+  - title: "Critical k = 1/2 Negative Moments and Endpoint Large Deviations of ζ(s) Down to the Zero-Spacing Scale Under the Riemann Hypothesis"
+    authors:
+      - name: "Yizhe Sun"
+        orcid: "0009-0005-6505-5461"
+    id: "doi:10.5281/zenodo.24990953"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24990953 (v1.0.0 Version DOI: https://doi.org/10.5281/zenodo.24990954)"
+    relationship: "formalizes"
+    note: >-
+      Companion Zenodo preprint (v1.0.0, 9 December 2026 UTC) by the same author, developed
+      jointly with the Lean 4 formalization (manuscript PDF/LaTeX licensed CC-BY-4.0;
+      accompanying code archive licensed MIT). The three compared declarations in
+      Challenge.lean formalize the zero-custom-definition, pure-Mathlib flagship theorems of
+      this preprint (Theorem 1.1(1,3), Theorem 1.2(1–3), and Corollary 1.3). Literature search
+      and prior-work positioning (9 December 2026 UTC): we reviewed primary texts and verified
+      Crossref/arXiv metadata for Montgomery–Vaughan (1974), Gonek (1989, 1993), Carneiro–
+      Chandee (2011), Harper (2013, arXiv:1305.4618v1), Bui–Florea (2024,
+      doi:10.1515/crelle-2023-0091 / arXiv:2302.07226v1), Bui–Florea–Milinovich (2024,
+      doi:10.1112/blms.13092 / arXiv:2310.03949v1), and Bui–Florea–Heycock (2026,
+      arXiv:2610.27591v1), and executed live arXiv API queries on 9 December 2026 UTC
+      (`all:"negative moments" AND all:"Riemann zeta" AND all:"large deviations"`,
+      `all:"rational Dirichlet polynomial" AND all:"Montgomery" AND all:"Vaughan"`,
+      `all:"Small values of the Riemann zeta-function near the critical line"`, and
+      `all:"Bui" AND all:"Florea" AND all:"negative" AND all:"zeta"`). Prior published RH
+      upper bounds at the critical exponent k = 1/2 gave I_{-1/2}(δ, T) ≪ δ⁻¹/⁴ only for
+      δ ≥ C (log log T)^{8 + ε} / log T (Bui–Florea 2024) or incurred the super-polynomial
+      ceiling exp(C log₂ T (log₃ T / log₄ T)²) at δ ≍ (log T)⁻¹ (Bui–Florea–Heycock 2026,
+      Theorem 1.2), and Bui–Florea–Heycock (2026, Theorem 1.7) established the continuous
+      Gaussian large-deviation bound only on compact subintervals [κ₀, κ₁] ⊂ (0, 1/2), leaving
+      the critical endpoint κ = 1/2 open when δ log T ≪ (log(1/δ))^{12+ε} (while Theorem 1.8
+      incurs an exponent slack δ^{-ε₁} and drops the (log(1/δ))⁻¹/² prefactor at κ ≥ 1/2).
+      Declaration 2 establishes the RH upper bound I_{-1/2}(δ, T) ≤ C₁ δ⁻¹/⁴ uniformly across
+      all c / log T ≤ δ ≤ 1/2 (matching the order of Gonek's 1989 RH lower bound, which is
+      cited as mathematical context and not formalized here) together with the multiplicity-weighted
+      discrete horizontal bounds for M_{-1/2}^{hor} and J_{-1/2}^{hor} (which evaluate ζ at
+      1/2 + δ + iγ and do not by themselves imply a bound on Gonek's derivative moment
+      ∑ |ζ'(ρ)|⁻¹). Declaration 3 closes the κ = 1/2 endpoint uniformly across c / log T ≤ δ ≤ 1/2
+      for both continuous and discrete zero averages with threshold T₂(c) independent of κ₀.
+      No prior published work or posted arXiv preprint in these searches contained these
+      results or the Lean 4 Rational Montgomery–Vaughan / Rational Landau–Gonek MVTs; priority
+      relative to unpublished or forthcoming work is unknown.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Small values of the Riemann zeta-function near the critical line"
+    authors:
+      - "Hung M. Bui"
+      - "Alexandra Florea"
+      - "André Heycock"
+    id: "arXiv:2610.27591v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.27591v1"
+    relationship: "adapts"
+    note: >-
+      Primary source establishing RH upper bounds for I_{-k}(δ, T) for 0 < k < 1/2 down to
+      δ ≫ (log T)⁻¹ (Theorem 1.1), the super-polynomial k = 1/2 ceiling at δ ≍ (log T)⁻¹
+      (Theorem 1.2), and the continuous Gaussian large-deviation upper bound on compact
+      subintervals [κ₀, κ₁] ⊂ (0, 1/2) (Theorem 1.7). The proof library adapts and formalizes
+      their Carneiro–Chandee prime-sum decomposition, large-shift regime (δ log T ≥ L₂¹³),
+      and extreme-tail estimate (Lemma 7.1) for both continuous and discrete zero averages,
+      and resolves the micro-window localization and fixed-cutoff holomorphic-tilt obstructions
+      to reach k = 1/2 and κ = 1/2 uniformly down to δ ≥ c / log T.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Negative moments of the Riemann zeta-function"
+    authors:
+      - "Hung M. Bui"
+      - "Alexandra Florea"
+    id: "doi:10.1515/crelle-2023-0091"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik (Crelles Journal) (2024), no. 806, 247–288; https://arxiv.org/abs/2302.07226v1"
+    relationship: "adapts"
+    note: >-
+      Primary source obtaining conditional upper bounds and asymptotics for I_{-k}(δ, T) under
+      RH (with I_{-1/2}(δ, T) ≪ δ⁻¹/⁴ for δ ≥ C (log log T)^{8+ε} / log T). The proof library
+      formalizes their pointwise Littlewood ceiling (Lemma 2.2) directly from Mathlib in
+      MicroWindow/SeamC/BFLemma22.lean to cap the layer-cake integral at V_* = C_BF log T.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Negative discrete moments of the derivative of the Riemann zeta-function"
+    authors:
+      - "Hung M. Bui"
+      - "Alexandra Florea"
+      - "Micah B. Milinovich"
+    id: "doi:10.1112/blms.13092"
+    type: "paper"
+    location: "Bulletin of the London Mathematical Society 56 (2024), no. 8, 2680–2703; https://arxiv.org/abs/2310.03949v1"
+    relationship: "background"
+    note: >-
+      Background source proving RH-conditional discrete mean values of shifted Dirichlet
+      polynomials over nontrivial zeros (Theorem 3.1) via the Landau–Gonek explicit formula.
+      Declaration 1(2) extends the discrete mean value framework to reduced rational Dirichlet
+      polynomials H(t) = ∑ c_{m/n} (m/n)^{-it}.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Hilbert's Inequality"
+    authors:
+      - "H. L. Montgomery"
+      - "R. C. Vaughan"
+    id: "doi:10.1112/jlms/s2-8.1.73"
+    type: "paper"
+    location: "Journal of the London Mathematical Society s2-8 (1974), no. 1, 73–82"
+    relationship: "background"
+    note: >-
+      Foundational source establishing Hilbert's inequality and the classical mean value
+      theorem for Dirichlet polynomials. Declaration 1(1) proves an unconditional Rational
+      Montgomery–Vaughan mean value theorem with explicit constant 26 using the formalized
+      Fejér-kernel diagonal constant 13 on the rational frequency grid.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Negative Moments of the Riemann Zeta-Function"
+    authors:
+      - "S. M. Gonek"
+    id: "doi:10.1112/s0025579300013589"
+    type: "paper"
+    location: "Mathematika 36 (1989), no. 1, 71–88"
+    relationship: "background"
+    note: >-
+      Foundational source formulating the negative-moment conjecture I_{-k}(δ, T) ≍ δ^{-k²}
+      and proving the matching RH lower bound I_{-k}(δ, T) ≫_k δ^{-k²} for all k > 0 and
+      (log T)⁻¹ ≤ δ ≤ 1 (cited as mathematical context showing sharpness of the order δ⁻¹/⁴
+      in Declaration 2(1)).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An explicit formula of Landau and its applications to the theory of the zeta-function"
+    authors:
+      - "S. M. Gonek"
+    id: "doi:10.1090/conm/143/1210528"
+    type: "paper"
+    location: "A Tribute to Emil Grosswald: Number Theory and Related Analysis, Contemporary Mathematics 143, Amer. Math. Soc. (1993), 395–413"
+    relationship: "background"
+    note: >-
+      Primary source proving the uniform Landau–Gonek explicit formula (Theorem 1), which is
+      formalized directly from Mathlib in HardGapBarrier1/LandauGonek/ and powers the RH
+      Rational Landau–Gonek MVT in Declaration 1(2).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Bounding ζ(s) in the critical strip"
+    authors:
+      - "Emanuel Carneiro"
+      - "Vorrapan Chandee"
+    id: "doi:10.1016/j.jnt.2010.08.002"
+    type: "paper"
+    location: "Journal of Number Theory 131 (2011), no. 3, 363–384; https://arxiv.org/abs/1008.4970v1"
+    relationship: "background"
+    note: >-
+      Background source introducing the Beurling–Selberg extremal majorants for −log|ζ(s)|
+      used throughout the prime-sum upper bounds in the proof of Declarations 2 and 3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sharp conditional bounds for moments of the Riemann zeta function"
+    authors:
+      - "Adam J. Harper"
+    id: "arXiv:1305.4618v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/1305.4618v1"
+    relationship: "background"
+    note: >-
+      Background source introducing the multi-scale prime-block decomposition method underlying
+      the micro-window barrier and large-deviation analysis in Declarations 2 and 3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/syz51/rh-critical-khalf-micro-window-mvt"
+    relationship: "adapts"
+    note: >-
+      Canonical immutable v1.0.0 companion repository (commit
+      c4e72d52181c461d3e9f4c601b0b7bca81beb2e1, archived at Zenodo Version DOI
+      10.5281/zenodo.24990954 / Concept DOI 10.5281/zenodo.24990953), containing the 23-page
+      LaTeX manuscript, independent 65- and 95-digit FLINT/Arb numerical cross-check suite,
+      and all 25 sharded comparator-checked theorems plus 3 headline theorems across 276 Lean
+      files. This Palomar repository retains the exact minimal 266-module pure-Mathlib proof
+      closure (dropping the 11 sharded Statement*/Solution*/Headline/VerifyAxioms wrapper
+      files), ports all modules to Lean v4.36.0's module system under a clean root-level
+      Apache-2.0 layout (preserving all upstream Apache-2.0 attributions in NOTICE), and
+      exposes the three zero-custom-definition flagship theorems directly in Challenge.lean.
+
+status:
+  scope: >-
+    Formalized and verified by Comparator here: all three zero-custom-definition, pure-Mathlib
+    flagship theorems in Challenge.lean: (1) Paper Theorem 1.1(1) & 1.1(3) — unconditional
+    Rational Montgomery–Vaughan MVT with explicit constant 26 for all X₁, X₂ ≥ 1 and T > 0,
+    together with the RH Rational Landau–Gonek MVT (exact N(T, 2T) form, existential absolute
+    constant C > 0, for all X₁, X₂ ≥ 1 and T ≥ 10); (2) Paper Theorem 1.2(1)–(3) — under RH
+    alone (no simplicity or zero-spacing hypotheses), for every c > 0, existential constants
+    C₁ > 0 and T₁ ≥ 100 such that uniformly for all T ≥ T₁ and all c / log T ≤ δ ≤ 1/2,
+    I_{-1/2}(δ, T) ≤ C₁ δ⁻¹/⁴, M_{-1/2}^{hor}(T; δ) ≤ C₁ T (log T) δ⁻¹/⁴, and
+    J_{-1/2}^{hor}(T; δ) = δ M_{-1/2}^{hor}(T; δ) ≤ C₁ T (log T) δ³/⁴; and (3) Paper
+    Corollary 1.3 — under RH, for every c > 0, an existential height threshold T₂ ≥ 100
+    (strictly independent of κ₀) such that for every κ₀ ∈ (0, 1/2) there exists C₂ > 0 such
+    that uniformly for all T ≥ T₂, c / log T ≤ δ ≤ 1/2, and κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ),
+    both continuous Lebesgue frequency on [T, 2T] and multiplicity-weighted discrete zero
+    frequency on (T, 2T] of {−log|ζ(1/2 + δ + it)| > V} are bounded by
+    C₂ (log(1/δ))⁻¹/² exp(−V² / log(1/δ)). Not advertised individually in Challenge.lean here
+    (proved inside the library or retained in the immutable v1.0.0 companion repository
+    syz51/rh-critical-khalf-micro-window-mvt): the Steinhaus product-space isometry
+    Theorem 1.1(2) (which uses the finite product-Haar definition SteinhausSpace), the
+    Riemann–von Mangoldt and normalized E₀ corollaries (Corollaries 2.2–2.3), intermediate
+    lemmas and propositions (Lemmas 2.1, 3.1–3.2, 3.4, 3.6, 4.1, 5.1; Propositions 3.3, 3.5,
+    3.7, 4.2–4.4, 5.2), and the 65-/95-digit FLINT/Arb numerical verification script.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Automated mathematical research, analytic derivations, Lean 4 formalization,
+        Python/FLINT numerical cross-checking, isolated adversarial AI referee audits, and
+        automated CI kernel verification orchestrated by the human author using Gemini 4 Neon
+        via Antigravity.
+      cost:
+        wall_time: "multi-week research and formalization campaign (November–December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon machine, Google Colab High-RAM CPU, and GitHub Actions ubuntu-latest"
+      prompting_notes: >-
+        The human author conceived the research program, designed and engineered the
+        automated research and verification workflow, chose the publication scope, and
+        directed the AI agents. The agents performed the mathematical derivations,
+        documented literature checks (reviewed primary sources and live arXiv API queries on
+        9 December 2026 UTC; see sources[0].note), Lean 4 proofs, and isolated referee audits.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author holds sole authorship and responsibility for the release and its
+    formal-verification pipeline, and did not independently hand-verify every mathematical
+    proof step on paper. Mathematical soundness rests on end-to-end machine checking of
+    every advertised theorem directly from standard Mathlib definitions. Specifically,
+    Palomar's pinned mechanical verification checks Challenge.lean against Solution.lean
+    via sandboxed lake comparator using three independent kernels (Lean C++ kernel, Rust
+    nanoda_bin, and Rust con-ron --verified) under standard axioms only. Separately, this
+    repository's GitHub Actions workflow (.github/workflows/ci.yml) additionally runs Lean
+    con-leche (--verified on exported Solution.ndjson), leanchecker, leanchecker-paranoid,
+    and digama0/lean4lean --fresh Solution; see review.notes for the exact verification
+    scope and public CI record.
+
+fidelity:
+  divergences: >-
+    Zero mathematical weakenings of the three advertised theorems. Three transparent
+    Lean/Mathlib representational choices (all mathematically equivalent to the manuscript
+    statements):
+    (1) Nontrivial zeros, multiplicities, and N(T, 2T) via finsum: in all three declarations,
+    nontrivial zeros in (T, 2T] are written directly as {ρ : ℂ | riemannZeta ρ = 0 ∧
+    0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ 2 * T} with analytic multiplicity
+    (analyticOrderAt riemannZeta ρ).toNat and summed via finsum (∑ᶠ), which agrees identically
+    with finite summation because FormalMath.Zeta23 proves that the zero set in any bounded
+    ordinate window is finite; for T ≥ T₂ in Declaration 3, N(T, 2T) is strictly positive
+    (N(T, 2T) ≥ (T / (8 π)) log T > 0).
+    (2) Reduced rational index set via coprime pairs: reduced positive rationals m/n with
+    1 ≤ m ≤ X₁, 1 ≤ n ≤ X₂, gcd(m, n) = 1 are indexed by
+    ((Finset.Icc 1 X₁) ×ˢ (Finset.Icc 1 X₂)).filter (fun r => Nat.Coprime r.1 r.2), with
+    the prime-power shift condition r₂ = q r₁ expressed equivalently via cross-multiplication
+    r₂.1 * r₁.2 = q * (r₁.1 * r₂.2) for prime powers q ∈ [2, X₁ X₂].
+    (3) Existential constants and height thresholds: Theorem 1.1(3), Theorem 1.2, and
+    Corollary 1.3 assert existential positive constants (C, C₁, C₂) and finite height
+    thresholds (T₁ ≥ 100, T₂ ≥ 100) rather than closed-form numerical thresholds (matching
+    the manuscript's asymptotic statements), with ∃ T₂ placed syntactically outside
+    ∀ κ₀ ∈ (0, 1/2) in Declaration 3 so independence of T₂(c) from κ₀ is enforced by the
+    quantifier order.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No external human peer review yet. Prior to this Palomar package, the companion
+    manuscript and full 25-theorem formalization (syz51/rh-critical-khalf-micro-window-mvt
+    v1.0.0, commit c4e72d52181c461d3e9f4c601b0b7bca81beb2e1) underwent isolated adversarial
+    AI Math Referee audits and passed all 10 jobs of its repository GitHub Actions CI on
+    Lean v4.36.0 (run https://github.com/syz51/rh-critical-khalf-micro-window-mvt/actions/runs/48140527156).
+    Every declaration in Challenge.lean uses zero custom definitions and only five canonical
+    Mathlib imports so a human mathematician can audit the statements directly against raw
+    Mathlib primitives. Verification scope for this Palomar repository:
+    (a) Palomar's pinned mechanical report documents sandboxed lake comparator acceptance
+    by the Lean C++ kernel together with successful replays by Rust nanoda_bin and Rust
+    con-ron (--verified) on Challenge.lean and Solution.lean;
+    (b) separately, this repository's GitHub Actions workflow (.github/workflows/ci.yml)
+    runs Lean con-leche (--verified on exported Solution.ndjson), leanchecker,
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the submitted commit;
+    those supplementary checkers are documented via this repository's public GitHub Actions
+    CI rather than by Palomar's pinned mechanical report.
+
+alignment:
+  namespace: "MicroWindow.Headline"
+  statements:
+    - source: "Sun (2026), Theorem 1.1(1) & 1.1(3) (Unconditional Rational Montgomery–Vaughan MVT with explicit constant 26 and RH Rational Landau–Gonek MVT)"
+      lean: "MicroWindow.Headline.thm_rational_mv_and_lg_mvt"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Conjunction of (1) the unconditional Rational Montgomery–Vaughan mean value theorem
+        |(1/T) ∫_T^{2T} |H(t)|² dt − C₂| ≤ 26 (X₁ X₂ / T) C₂ for all X₁, X₂ ≥ 1, T > 0, and
+        complex coefficients c, and (2) the RH Rational Landau–Gonek mean value theorem
+        asserting an existential absolute constant C > 0 such that under RH, for all
+        X₁, X₂ ≥ 1 and T ≥ 10, the multiplicity-weighted zero sum ∑_{T < γ ≤ 2T} m(ρ) |H(γ)|²
+        matches N(T, 2T) C₂ − (T/π) shift up to C X₁ X₂^{3/2} (log(2 X₁ X₂ T))^{5/2} C₂.
+    - source: "Sun (2026), Theorem 1.2(1)–(3) (RH-only critical k = 1/2 continuous and discrete horizontal micro-window negative moments across c / log T ≤ δ ≤ 1/2)"
+      lean: "MicroWindow.Headline.thm_rh_critical_khalf_micro_window"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every c > 0, proves existence of constants C₁ > 0 and T₁ ≥ 100 such that under RH
+        alone (with no simplicity or zero-spacing hypotheses), uniformly for all T ≥ T₁ and all
+        c / log T ≤ δ ≤ 1/2, (1) I_{-1/2}(δ, T) ≤ C₁ δ⁻¹/⁴, (2) M_{-1/2}^{hor}(T; δ) ≤
+        C₁ T (log T) δ⁻¹/⁴, and (3) J_{-1/2}^{hor}(T; δ) = δ M_{-1/2}^{hor}(T; δ) ≤
+        C₁ T (log T) δ³/⁴.
+    - source: "Sun (2026), Corollary 1.3 (Closed endpoint κ = 1/2 Gaussian large deviations with T₂(c) independent of κ₀, extending Bui–Florea–Heycock 2026 Theorem 1.7)"
+      lean: "MicroWindow.Headline.thm_endpoint_kappa_half_large_deviations"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every c > 0, proves existence of a finite threshold T₂ ≥ 100 placed outside
+        ∀ κ₀ ∈ (0, 1/2) (syntactically independent of κ₀) such that for each κ₀ ∈ (0, 1/2)
+        there exists C₂ > 0 such that under RH, uniformly for all T ≥ T₂, c / log T ≤ δ ≤ 1/2,
+        and κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ), both the continuous Lebesgue frequency on [T, 2T]
+        and the multiplicity-weighted discrete zero frequency on (T, 2T] of
+        {−log|ζ(1/2 + δ + it)| > V} are bounded by C₂ (log(1/δ))⁻¹/² exp(−V² / log(1/δ)).
+
+acknowledgements: >-
+  Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
+  (lake comparator, leanchecker, nanoda_bin, con-ron, con-leche), Mario Carneiro's
+  lean4lean, and minimal Apache-2.0 prerequisite analytic number theory modules ported from
+  Anthropic formal-math, PrimeNumberTheoremAnd, OpenAI math, teorth/expdb, and
+  AxiomMath/RiemannJensen (full attributions and pinned commits in NOTICE).

@@ -1,0 +1,34 @@
+name = "MicroWindowMVT"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FormalMath"
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "OpenAI"
+
+[[lean_lib]]
+name = "HardGapBarrier1"
+
+[[lean_lib]]
+name = "MicroWindow"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
