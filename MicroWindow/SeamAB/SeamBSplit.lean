@@ -459,6 +459,6 @@ end
 
 /-- Non-vacuity witness: `factorial_le_exp_mul_self_pow` at `q = 1`. -/
 example : (Nat.factorial 1 : ℝ) ≤ Real.exp 1 * (1 : ℝ) * ((1 : ℝ) / Real.exp 1) ^ 1 := by
-  simpa using factorial_le_exp_mul_self_pow (q := 1) le_rfl
+  simpa only [Nat.cast_one] using factorial_le_exp_mul_self_pow (q := 1) le_rfl
 
 end MicroWindow.SeamAB
